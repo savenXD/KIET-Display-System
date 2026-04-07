@@ -80,6 +80,10 @@ const Award = ({ slideIndex = 0, preFetchedData = [] }) => {
   const stipend = item["Winning Amount/ Stipend (if any for hackathon/ internship or any other extra curricular event)"];
   const finalStipend = (stipend && stipend.toLowerCase() !== "na" && stipend.trim() !== "") ? stipend : "N/A";
   const positionText = item["Your position /Achievement"] || "Participant";
+  
+  const teamNameKey = Object.keys(item).find(k => k.toLowerCase().includes("team name"));
+  const teamName = teamNameKey ? item[teamNameKey] : null;
+  const displayName = item["Student Name"]?.trim() || teamName?.trim() || "Unknown";
 
   // LOGIC: Show image if URL exists AND no error occurred. Otherwise, show fallback.
   const showImage = eventImage && !imgError;
@@ -169,12 +173,12 @@ const Award = ({ slideIndex = 0, preFetchedData = [] }) => {
                     <div className="absolute inset-0 bg-[#E67E22] rounded-3xl rotate-6 opacity-20"></div>
                     <div className={`relative w-24 h-24 md:w-32 md:h-32 rounded-3xl border-4 border-white shadow-xl flex items-center justify-center overflow-hidden bg-gradient-to-br ${theme.gradient}`}>
                         <div className="absolute inset-0 opacity-20" style={{ backgroundImage: `radial-gradient(white 1px, transparent 1px)`, backgroundSize: '8px 8px' }}></div>
-                        <span className="relative z-10 text-white font-black text-3xl md:text-5xl tracking-tighter drop-shadow-md">{getInitials(item["Student Name"])}</span>
+                        <span className="relative z-10 text-white font-black text-3xl md:text-5xl tracking-tighter drop-shadow-md">{getInitials(displayName)}</span>
                     </div>
                     <div className="absolute -bottom-3 -right-3 bg-[#2C3E50] text-white text-xs font-bold px-3 py-1 rounded-full border-4 border-[#F8F9FA]">{item.year}YR</div>
                  </div>
                  <div className="flex flex-col justify-center pt-2">
-                    <h2 className="text-4xl md:text-5xl font-black text-[#2C3E50] leading-[0.9] tracking-tight mb-2">{item["Student Name"]}</h2>
+                    <h2 className="text-4xl md:text-5xl font-black text-[#2C3E50] leading-[0.9] tracking-tight mb-2">{displayName}</h2>
                     <div className="flex flex-wrap gap-2">
                       <span className="px-3 py-1 rounded-lg bg-white border border-gray-200 text-[#2C3E50] text-[11px] font-bold uppercase tracking-wide">Section {item.section}</span>
                       <span className="px-3 py-1 rounded-lg bg-white border border-gray-200 text-[#2C3E50] text-[11px] font-bold uppercase tracking-wide">{item["Student University Roll Number"]}</span>

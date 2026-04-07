@@ -45,15 +45,24 @@ const App = () => {
 
     try {
       const results = await Promise.allSettled([
-        axios.get('/kietdata/latest-news?limit=5'),
-        axios.get('/kietdata/filter?year=1'),
-        axios.get('/kietdata/led')
+        axios.get('https://api.krishnaaggarwal.com/kietdata/latest-news?limit=5'),
+        axios.get('https://api.krishnaaggarwal.com/kietdata/filter?year=1&limit=10'),
+        axios.get('https://api.krishnaaggarwal.com/kietdata/led')
       ]);
 
       const [newsRes, awardsRes, eventsRes] = results;
 
       if (newsRes.status === 'fulfilled') setNewsList(newsRes.value.data);
-      if (awardsRes.status === 'fulfilled') setAwardsList(awardsRes.value.data.slice().reverse());
+      if (awardsRes.status === 'fulfilled') {
+        const validAwards = awardsRes.value.data.filter(item => {
+          const sName = item["Student Name"];
+          const hasStudent = sName && sName.trim() !== "";
+          const tNameKey = Object.keys(item).find(k => k.toLowerCase().includes("team name"));
+          const hasTeam = tNameKey && item[tNameKey] && item[tNameKey].trim() !== "";
+          return hasStudent || hasTeam;
+        });
+        setAwardsList(validAwards.slice(-10).reverse());
+      }
       if (eventsRes.status === 'fulfilled') {
         const validEvents = eventsRes.value.data.filter(item => 
             item["Upload your Poster Image (JPEG/PNG recommended) or Short Video (MP4/MOV recommended)"]

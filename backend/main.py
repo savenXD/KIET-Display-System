@@ -7,7 +7,8 @@ import time
 app = FastAPI(root_path="/kietdata")
 from fastapi.middleware.cors import CORSMiddleware
 origins = [
-    "https://kiet-cs-display.vercel.app"
+    "https://kiet-cs-display.vercel.app",
+    "http://localhost:5173/"
 ]
 app.add_middleware(
     CORSMiddleware,

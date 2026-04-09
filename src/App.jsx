@@ -11,7 +11,9 @@ import Opor from './components/Opor';
 import InaugurationScreen from './components/InaugurationScreen';
 import { NoiseOverlay, BackgroundSVG } from './components/BackgroundElements';
 
-const NO_OF_SLIDES = 3;
+// Toggle this to true to show the Internship (Opor) page, false to hide it
+const SHOW_INTERNSHIP_PAGE = false;
+const MAX_PAGE_INDEX = SHOW_INTERNSHIP_PAGE ? 3 : 2;
 
 const App = () => {
   // --- CENTRALIZED DATA STATES ---
@@ -120,7 +122,7 @@ const App = () => {
   // --- 3. SLIDESHOW HANDLERS ---
   const handleNext = useCallback(() => {
     setPage((prevPage) => {
-      if (prevPage === NO_OF_SLIDES) {
+      if (prevPage >= MAX_PAGE_INDEX) {
         setCurrentIndex((prevIdx) => (prevIdx + 1) % (newsList.length || 1));
         setAwardIndex((prev) => prev + 1);
         setEventIndex((prev) => prev + 1); // Increment Event Index
@@ -138,7 +140,7 @@ const App = () => {
         setCurrentIndex((prevIdx) => prevIdx === 0 ? (newsList.length || 1) - 1 : prevIdx - 1);
         setAwardIndex((prev) => Math.max(0, prev - 1)); // Decrement safely
         setEventIndex((prev) => Math.max(0, prev - 1)); // Decrement safely
-        return NO_OF_SLIDES;
+        return MAX_PAGE_INDEX;
       } else {
         return prevPage - 1;
       }
@@ -270,7 +272,7 @@ const App = () => {
                   {/* Passed eventIndex here */}
                   <Event preFetchedData={eventsList} slideIndex={eventIndex} />
                 </motion.div>
-              ) : (
+              ) : SHOW_INTERNSHIP_PAGE && page === 3 ? (
                 <motion.div
                   key={`opor-slide-${page}`}
                   initial={{ opacity: 0 }}
@@ -280,7 +282,7 @@ const App = () => {
                 >
                   <Opor />
                 </motion.div>
-              )}
+              ) : null}
             </>
           )}
         </AnimatePresence>

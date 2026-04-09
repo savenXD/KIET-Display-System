@@ -29,7 +29,7 @@ const NewsImageWidget = ({ category, imageUrl, currentIndex, totalCount }) => {
 
   return (
     // Changed: Removed 'max-w-sm' to allow the image to fill the container width
-    <div className="w-full"> 
+    <div className="w-full">
       <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-4 border-white group bg-white">
         {/* A. REAL IMAGE LAYER */}
         {imageUrl && (
@@ -115,6 +115,15 @@ const News = ({ data, currentIndex, totalCount }) => {
       exit="exit"
       className="h-screen w-full pl-12 pr-8 flex items-center relative z-10"
     >
+      {/* BACKGROUND PATTERN */}
+      <div 
+        className="absolute inset-0 pointer-events-none opacity-[0.3] z-[-1]"
+        style={{
+             backgroundImage: 'radial-gradient(circle, #94a3b8 2px, transparent 2px)', 
+             backgroundSize: '30px 30px' 
+        }}
+      />
+
       {/* LEFT SIDE: NEWS CONTENT */}
       <div className="w-[65%] flex flex-col justify-center pr-12 h-full pt-20">
 

@@ -15,10 +15,10 @@ const NO_OF_SLIDES = 3;
 
 const App = () => {
   // --- CENTRALIZED DATA STATES ---
-  const [newsList, setNewsList] = useState([]); 
+  const [newsList, setNewsList] = useState([]);
   const [awardsList, setAwardsList] = useState([]);
   const [eventsList, setEventsList] = useState([]);
-  
+
   // Connection States
   const [isError, setIsError] = useState(false);
   const [loadingStatus, setLoadingStatus] = useState("Initializing...");
@@ -28,24 +28,24 @@ const App = () => {
   const [isLaunching, setIsLaunching] = useState(false);
 
   // Slideshow States
-  const [currentIndex, setCurrentIndex] = useState(0); 
+  const [currentIndex, setCurrentIndex] = useState(0);
   const [awardIndex, setAwardIndex] = useState(0);
   const [eventIndex, setEventIndex] = useState(0); // Added Event Index
-  const [page, setPage] = useState(0); 
-  const [progressKey, setProgressKey] = useState(0); 
+  const [page, setPage] = useState(0);
+  const [progressKey, setProgressKey] = useState(0);
   const [currentTime, setCurrentTime] = useState(new Date());
 
   const timerRef = useRef(null);
 
   // --- 1. ROBUST DATA FETCHING ---
   const fetchAllData = useCallback(async () => {
-    setIsLaunching(true); 
+    setIsLaunching(true);
     setIsError(false);
     setLoadingStatus("Connecting to Server...");
 
     try {
       const results = await Promise.allSettled([
-        axios.get('https://api.krishnaaggarwal.com/kietdata/latest-news?limit=5'),
+        axios.get('https://api.krishnaaggarwal.com/kietdata/latest-news?limit=7'),
         axios.get('https://api.krishnaaggarwal.com/kietdata/filter?year=1&limit=10'),
         axios.get('https://api.krishnaaggarwal.com/kietdata/led')
       ]);
@@ -64,8 +64,8 @@ const App = () => {
         setAwardsList(validAwards.slice(-10).reverse());
       }
       if (eventsRes.status === 'fulfilled') {
-        const validEvents = eventsRes.value.data.filter(item => 
-            item["Upload your Poster Image (JPEG/PNG recommended) or Short Video (MP4/MOV recommended)"]
+        const validEvents = eventsRes.value.data.filter(item =>
+          item["Upload your Poster Image (JPEG/PNG recommended) or Short Video (MP4/MOV recommended)"]
         );
         setEventsList(validEvents.reverse());
       }
@@ -113,8 +113,8 @@ const App = () => {
     setTimeout(() => {
       setIsInaugurated(true);
       setProgressKey(prev => prev + 1);
-      resetTimer(); 
-    }, 2500); 
+      resetTimer();
+    }, 2500);
   };
 
   // --- 3. SLIDESHOW HANDLERS ---
@@ -122,14 +122,14 @@ const App = () => {
     setPage((prevPage) => {
       if (prevPage === NO_OF_SLIDES) {
         setCurrentIndex((prevIdx) => (prevIdx + 1) % (newsList.length || 1));
-        setAwardIndex((prev) => prev + 1); 
+        setAwardIndex((prev) => prev + 1);
         setEventIndex((prev) => prev + 1); // Increment Event Index
-        return 0; 
+        return 0;
       } else {
-        return prevPage + 1; 
+        return prevPage + 1;
       }
     });
-    setProgressKey(prev => prev + 1); 
+    setProgressKey(prev => prev + 1);
   }, [newsList.length]);
 
   const handlePrev = useCallback(() => {
@@ -143,15 +143,15 @@ const App = () => {
         return prevPage - 1;
       }
     });
-    setProgressKey(prev => prev + 1); 
+    setProgressKey(prev => prev + 1);
   }, [newsList.length]);
 
   const resetTimer = useCallback(() => {
     if (timerRef.current) clearInterval(timerRef.current);
     if (isInaugurated) {
-        timerRef.current = setInterval(() => {
-            handleNext();
-        }, 10000);
+      timerRef.current = setInterval(() => {
+        handleNext();
+      }, 10000);
     }
   }, [handleNext, isInaugurated]);
 
@@ -179,19 +179,19 @@ const App = () => {
       if (timerRef.current) clearInterval(timerRef.current);
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [handleNext, handlePrev, resetTimer, isInaugurated]); 
+  }, [handleNext, handlePrev, resetTimer, isInaugurated]);
 
   return (
     <div className="h-screen w-full bg-[#F8F9FA] relative overflow-hidden font-sans text-[#2C3E50]">
-      
+
       {/* GLOBAL BACKGROUND LAYERS */}
       <BackgroundSVG />
       <NoiseOverlay />
-      
+
       {/* --- INAUGURATION SCREEN OVERLAY --- */}
       <AnimatePresence>
         {!isInaugurated && (
-          <InaugurationScreen 
+          <InaugurationScreen
             isSystemReady={isSystemReady}
             isLaunching={isLaunching}
             isError={isError}
@@ -204,7 +204,7 @@ const App = () => {
 
       {/* --- MAIN DISPLAY CONTENT --- */}
       <div className={`transition-all duration-1000 ${isInaugurated ? 'opacity-100 blur-0' : 'opacity-0 blur-xl pointer-events-none'}`}>
-        
+
         {/* Progress Bar */}
         <div className="absolute rounded-2xl top-0 left-0 w-full h-1.5 z-50 bg-[#2C3E50]/5">
           {isInaugurated && (
@@ -220,70 +220,74 @@ const App = () => {
 
         {/* Header Left */}
         <div className="absolute top-10 left-12 z-50 flex items-center gap-4">
-            <div className="bg-[#2C3E50] text-white p-2 rounded-lg shadow-xl ring-1 ring-white/50">
-               <img src="https://www.kiet.edu/favicon.ico" className='h-8 w-9 brightness-200 contrast-200 grayscale' alt="Kiet Logo" />
-            </div>
-            <div>
-               <h3 className="font-black text-xl leading-none tracking-wider uppercase text-[#2C3E50]">KIET UNIVERSITY</h3>
-               <p className="text-[#E67E22] text-xs font-bold tracking-[0.3em] uppercase">CS DEPARTMENT</p>
-            </div>
+          <div className="bg-[#2C3E50] text-white p-2 rounded-lg shadow-xl ring-1 ring-white/50">
+            <img src="https://www.kiet.edu/favicon.ico" className='h-8 w-9 brightness-200 contrast-200 grayscale' alt="Kiet Logo" />
+          </div>
+          <div>
+            <h3 className="font-black text-xl leading-none tracking-wider uppercase text-[#2C3E50]">KIET UNIVERSITY</h3>
+            <p className="text-[#E67E22] text-xs font-bold tracking-[0.3em] uppercase">CS DEPARTMENT</p>
+          </div>
         </div>
 
         {/* Header Right */}
         <div className="absolute top-10 right-12 z-50 text-right hidden md:block">
-            <h3 className="font-black text-xl leading-none tracking-wider uppercase text-[#2C3E50]">
-                {currentTime.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
-            </h3>
-            <p className="text-[#E67E22] text-xs font-bold tracking-[0.3em] uppercase">
-                {currentTime.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}
-            </p>
+          <h3 className="font-black text-xl leading-none tracking-wider uppercase text-[#2C3E50]">
+            {currentTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+          </h3>
+          <p className="text-[#E67E22] text-xs font-bold tracking-[0.3em] uppercase">
+            {currentTime.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}
+          </p>
         </div>
 
         {/* --- DYNAMIC SLIDES --- */}
         <AnimatePresence mode="wait">
           {isSystemReady && (
-              <>
-                {page === 0 ? (
-                  <News 
-                    data={newsList[currentIndex]} 
-                    currentIndex={currentIndex} 
-                    totalCount={newsList.length} 
-                  />
-                ) : page === 1 ? (
-                  <motion.div
-                    key={`award-slide-${page}`}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="h-screen w-full flex items-center justify-center z-20"
-                  >
-                     <Award slideIndex={awardIndex} preFetchedData={awardsList} />
-                  </motion.div>
-                ) : page === 2 ? (
-                  <motion.div
-                      key={`event-slide-${page}`}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="h-screen w-full flex items-center justify-center z-20"
-                  >
-                      {/* Passed eventIndex here */}
-                      <Event preFetchedData={eventsList} slideIndex={eventIndex} /> 
-                  </motion.div>
-                ) : (
-                  <motion.div
-                      key={`opor-slide-${page}`}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="h-screen w-full flex items-center justify-center z-20"
-                  >
-                      <Opor />
-                  </motion.div>
-                )}
-              </>
+            <>
+              {page === 0 ? (
+                <News
+                  data={newsList[currentIndex]}
+                  currentIndex={currentIndex}
+                  totalCount={newsList.length}
+                />
+              ) : page === 1 ? (
+                <motion.div
+                  key={`award-slide-${page}`}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="h-screen w-full flex items-center justify-center z-20"
+                >
+                  <Award slideIndex={awardIndex} preFetchedData={awardsList} />
+                </motion.div>
+              ) : page === 2 ? (
+                <motion.div
+                  key={`event-slide-${page}`}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="h-screen w-full flex items-center justify-center z-20"
+                >
+                  {/* Passed eventIndex here */}
+                  <Event preFetchedData={eventsList} slideIndex={eventIndex} />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key={`opor-slide-${page}`}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="h-screen w-full flex items-center justify-center z-20"
+                >
+                  <Opor />
+                </motion.div>
+              )}
+            </>
           )}
         </AnimatePresence>
+            <div className="absolute bottom-10 right-12 z-50 bg-[#F8F9FA] rounded-xl shadow-[-5px_5px_15px_rgba(163,177,198,0.5),5px_-5px_15px_rgba(255,255,255,1)] flex flex-col items-center overflow-hidden transition-transform origin-bottom-right w-32 border border-white/40">
+              <p className="font-bold text-[#2C3E50] uppercase tracking-tight text-[13px] py-1.5 w-full text-center">Give Feedback!</p>
+              <img src="/feedback.png" alt="Feedback QR Code" className="w-full p-2 h-auto object-contain bg-white" />
+            </div>
       </div>
     </div>
   );

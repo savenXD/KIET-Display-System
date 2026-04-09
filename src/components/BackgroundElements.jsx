@@ -40,8 +40,6 @@ export const FloatingShapes = () => {
           style={{
             top: shape.top,
             left: shape.left,
-            width: shape.size,
-            height: shape.size,
             backgroundColor: shape.type !== 'triangle' ? shape.color : 'transparent',
             borderRadius: shape.type === 'circle' ? '50%' : shape.type === 'square' ? '12px' : '0',
             borderBottom: shape.type === 'triangle' ? `${shape.size}px solid ${shape.color}` : 'none',

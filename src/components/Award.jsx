@@ -93,8 +93,8 @@ const Award = ({ slideIndex = 0, preFetchedData = [] }) => {
       
       {/* BACKGROUND PATTERN */}
       <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute inset-0 opacity-[0.03]" 
-               style={{ backgroundImage: `radial-gradient(#2C3E50 1px, transparent 1px)`, backgroundSize: '24px 24px' }} 
+          <div className="absolute inset-0 opacity-[0.3]" 
+               style={{ backgroundImage: 'radial-gradient(circle, #94a3b8 2px, transparent 2px)', backgroundSize: '30px 30px' }} 
           />
           <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-b from-[#E67E22]/5 to-transparent rounded-full blur-[100px]" />
           <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-t from-blue-500/5 to-transparent rounded-full blur-[100px]" />

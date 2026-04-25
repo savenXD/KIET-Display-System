@@ -1,21 +1,34 @@
-import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useEffect } from 'react';
+import { motion } from 'framer-motion';
 import Snowfall from 'react-snowfall';
 import { FloatingShapes } from './BackgroundElements'; 
 
 const InaugurationScreen = ({ 
   isSystemReady, 
-  isLaunching, 
   isError, 
   loadingStatus, 
   onInaugurate, 
   onRetry 
 }) => {
+
+  // AUTOMATIC TRANSITION FIX: 
+  // Removed onInaugurate from dependency array so the live clock in App.jsx doesn't reset this timer!
+  useEffect(() => {
+    if (isSystemReady && !isError) {
+      // 500ms delay. Just enough to see "System Ready" before smoothly vanishing.
+      const timer = setTimeout(() => {
+        onInaugurate();
+      }, 500); 
+      return () => clearTimeout(timer);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isSystemReady, isError]); 
+
   return (
     <motion.div 
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 1.1, filter: "blur(20px)" }}
-      transition={{ duration: 1.2, ease: "easeInOut" }}
+      transition={{ duration: 1.0, ease: "easeInOut" }}
       className="absolute inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-white/50 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"
     >
       
@@ -67,64 +80,44 @@ const InaugurationScreen = ({
           </p>
         </motion.div>
 
-        {/* Outline Button with Enhanced Click Effect */}
+        {/* Status Indicator */}
         <div className="mt-12 relative flex justify-center items-center">
-          
-          {/* Expanding glow ring that appears on click */}
-          <AnimatePresence>
-            {isLaunching && (
-              <motion.div
-                initial={{ scale: 1, opacity: 0.8 }}
-                animate={{ scale: 2.5, opacity: 0 }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
-                className="absolute inset-0 rounded-full bg-[#E67E22] blur-md pointer-events-none"
-              />
-            )}
-          </AnimatePresence>
-
-          <motion.button
-            whileHover={isSystemReady && !isLaunching ? { y: -6 } : {}}
-            whileTap={isSystemReady && !isLaunching ? { scale: 0.96 } : {}}
-            animate={isLaunching ? { scale: 1.05, boxShadow: "0px 0px 30px rgba(230,126,34,0.5)", borderColor: "#E67E22" } : {}}
-            onClick={isSystemReady ? onInaugurate : onRetry}
-            disabled={(!isSystemReady && !isError) || (isLaunching && isSystemReady)}
+          <div
             className={`
               relative px-12 py-5 rounded-full font-black text-lg tracking-widest uppercase 
               transition-all duration-300 flex items-center gap-3 z-10
-              border-2 backdrop-blur-md overflow-hidden group
+              border-2 backdrop-blur-md overflow-hidden
               ${
                 isSystemReady
-                  ? "border-[#2C3E50] text-[#2C3E50] bg-transparent hover:bg-white/20 hover:shadow-xl"
+                  ? "border-[#2C3E50] text-[#2C3E50] bg-white/50 shadow-xl"
                   : isError
-                    ? "border-red-500 text-red-500 hover:bg-red-500/10"
-                    : "border-gray-300 text-gray-400 bg-transparent cursor-wait"
+                    ? "border-red-500 text-red-500 bg-red-50 cursor-pointer hover:bg-red-100"
+                    : "border-gray-300 text-gray-500 bg-transparent"
               }
             `}
+            onClick={isError ? onRetry : undefined} 
           >
-            {/* Built-in Framer Motion Shimmer Effect */}
-            {isSystemReady && !isLaunching && (
-              <motion.div 
-                animate={{ x: ["-100%", "200%"] }}
-                transition={{ repeat: Infinity, duration: 2, ease: "linear", repeatDelay: 1 }}
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent skew-x-12 pointer-events-none" 
-              />
-            )}
-
-            {isLaunching ? (
-              <span className="flex items-center gap-3">
-                <div className="w-5 h-5 border-2 border-[#E67E22] border-t-transparent rounded-full animate-spin"></div>
-                <span className="text-[#E67E22]">Launching...</span>
-              </span>
-            ) : isSystemReady ? (
-              <>
-                <span className="text-[#E67E22] transition-transform duration-300 group-hover:rotate-90">✦</span> 
-                Inaugurate 
-                <span className="text-[#E67E22] transition-transform duration-300 group-hover:rotate-90">✦</span>
-              </>
+            {isSystemReady ? (
+              <motion.span 
+                initial={{ opacity: 0, scale: 0.8 }} 
+                animate={{ opacity: 1, scale: 1 }}
+                className="flex items-center gap-3"
+              >
+                <span className="text-[#E67E22]">✦</span> 
+                System Ready 
+                <span className="text-[#E67E22]">✦</span>
+              </motion.span>
+            ) : isError ? (
+               <span className="flex items-center gap-3">
+                 <span>⚠ Retry Connection</span>
+               </span>
             ) : (
-              "Loading Assets..."
+              <span className="flex items-center gap-3">
+                <div className="w-5 h-5 border-2 border-gray-400 border-t-transparent rounded-full animate-spin"></div>
+                <span>Initializing...</span>
+              </span>
             )}
-          </motion.button>
+          </div>
         </div>
 
         {/* Footer Status */}
@@ -134,10 +127,10 @@ const InaugurationScreen = ({
           className="mt-8 text-xs text-[#2C3E50]/70 font-mono uppercase tracking-wider"
         >
           {isSystemReady 
-            ? "All API Fetched • Ready to Launch • Server Running" 
+            ? "All API Fetched • Launching Display" 
             : isError 
               ? "⚠ Connection Error (503)" 
-              : loadingStatus}
+              : loadingStatus || "Fetching Remote Assets..."}
         </motion.p>
       </motion.div>
     </motion.div>

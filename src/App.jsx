@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import axios from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
-import confetti from 'canvas-confetti';
 
 // --- COMPONENT IMPORTS ---
 import News from './components/News';
@@ -32,7 +31,7 @@ const App = () => {
   // Slideshow States
   const [currentIndex, setCurrentIndex] = useState(0);
   const [awardIndex, setAwardIndex] = useState(0);
-  const [eventIndex, setEventIndex] = useState(0); // Added Event Index
+  const [eventIndex, setEventIndex] = useState(0);
   const [page, setPage] = useState(0);
   const [progressKey, setProgressKey] = useState(0);
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -48,23 +47,43 @@ const App = () => {
     try {
       const results = await Promise.allSettled([
         axios.get('https://api.krishnaaggarwal.com/kietdata/latest-news?limit=7'),
-        axios.get('https://api.krishnaaggarwal.com/kietdata/filter?year=1&limit=10'),
+        axios.get('https://api.krishnaaggarwal.com/kietdata/filter?year=1'),
         axios.get('https://api.krishnaaggarwal.com/kietdata/led')
       ]);
 
       const [newsRes, awardsRes, eventsRes] = results;
 
       if (newsRes.status === 'fulfilled') setNewsList(newsRes.value.data);
+      
+      // --- UPDATED AWARDS FILTERING LOGIC ---
       if (awardsRes.status === 'fulfilled') {
-        const validAwards = awardsRes.value.data.filter(item => {
-          const sName = item["Student Name"];
-          const hasStudent = sName && sName.trim() !== "";
+        const imageKey = "Google drive Link of event pictures for magazine /website updation(sharing mode should be on)";
+
+        let validAwards = awardsRes.value.data.filter(item => {
+          const sName = item["Student Name"] || "";
           const tNameKey = Object.keys(item).find(k => k.toLowerCase().includes("team name"));
-          const hasTeam = tNameKey && item[tNameKey] && item[tNameKey].trim() !== "";
-          return hasStudent || hasTeam;
+          const teamNameVal = tNameKey ? (item[tNameKey] || "") : "";
+          const rollNo = item["Student University Roll Number"] || "";
+
+          if (sName.includes("Outside State") || sName.includes("Inside State")) return false;
+
+          const hasName = sName.trim() !== "" || teamNameVal.trim() !== "";
+          const hasValidRollNo = rollNo.trim().length > 5;
+
+          return hasName && hasValidRollNo;
         });
-        setAwardsList(validAwards.slice(-10).reverse());
+
+        validAwards.reverse();
+
+        validAwards.sort((a, b) => {
+          const hasImageA = a[imageKey] && a[imageKey].trim() !== "" ? 1 : 0;
+          const hasImageB = b[imageKey] && b[imageKey].trim() !== "" ? 1 : 0;
+          return hasImageB - hasImageA; 
+        });
+
+        setAwardsList(validAwards.slice(0, 10));
       }
+
       if (eventsRes.status === 'fulfilled') {
         const validEvents = eventsRes.value.data.filter(item =>
           item["Upload your Poster Image (JPEG/PNG recommended) or Short Video (MP4/MOV recommended)"]
@@ -92,32 +111,11 @@ const App = () => {
 
   const isSystemReady = newsList.length > 0 && awardsList.length > 0 && eventsList.length > 0;
 
-  // --- 2. INAUGURATION LOGIC (Optimized for Performance) ---
-  const handleInauguration = () => {
-    setIsLaunching(true);
-    const duration = 3000;
-    const end = Date.now() + duration;
-    const colors = ['#E67E22', '#2C3E50', '#F39C12'];
-
-    // Big initial burst from the center
-    confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 }, colors: colors });
-
-    // Performant continuous bursts from the sides (every 250ms instead of every frame)
-    const interval = setInterval(() => {
-      if (Date.now() > end) {
-        return clearInterval(interval);
-      }
-      confetti({ particleCount: 20, angle: 60, spread: 55, origin: { x: 0 }, colors: colors });
-      confetti({ particleCount: 20, angle: 120, spread: 55, origin: { x: 1 }, colors: colors });
-    }, 250);
-
-    // Give it 2.5s before fading the screen out
-    setTimeout(() => {
-      setIsInaugurated(true);
-      setProgressKey(prev => prev + 1);
-      resetTimer();
-    }, 2500);
-  };
+  // --- 2. STARTUP LOGIC ---
+  const handleInauguration = useCallback(() => {
+    setIsInaugurated(true);
+    setProgressKey(prev => prev + 1);
+  }, []);
 
   // --- 3. SLIDESHOW HANDLERS ---
   const handleNext = useCallback(() => {
@@ -125,7 +123,7 @@ const App = () => {
       if (prevPage >= MAX_PAGE_INDEX) {
         setCurrentIndex((prevIdx) => (prevIdx + 1) % (newsList.length || 1));
         setAwardIndex((prev) => prev + 1);
-        setEventIndex((prev) => prev + 1); // Increment Event Index
+        setEventIndex((prev) => prev + 1);
         return 0;
       } else {
         return prevPage + 1;
@@ -138,8 +136,8 @@ const App = () => {
     setPage((prevPage) => {
       if (prevPage === 0) {
         setCurrentIndex((prevIdx) => prevIdx === 0 ? (newsList.length || 1) - 1 : prevIdx - 1);
-        setAwardIndex((prev) => Math.max(0, prev - 1)); // Decrement safely
-        setEventIndex((prev) => Math.max(0, prev - 1)); // Decrement safely
+        setAwardIndex((prev) => Math.max(0, prev - 1));
+        setEventIndex((prev) => Math.max(0, prev - 1));
         return MAX_PAGE_INDEX;
       } else {
         return prevPage - 1;
@@ -157,6 +155,13 @@ const App = () => {
     }
   }, [handleNext, isInaugurated]);
 
+  // Start the slideshow timer once inaugurated
+  useEffect(() => {
+    if (isInaugurated) {
+      resetTimer();
+    }
+  }, [isInaugurated, resetTimer]);
+
   useEffect(() => {
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
     return () => clearInterval(timer);
@@ -164,7 +169,6 @@ const App = () => {
 
   useEffect(() => {
     if (!isInaugurated) return;
-    resetTimer();
     const handleKeyDown = (event) => {
       const key = event.key.toLowerCase();
       if (key === 'n' || event.key === 'ArrowRight') {
@@ -195,7 +199,6 @@ const App = () => {
         {!isInaugurated && (
           <InaugurationScreen
             isSystemReady={isSystemReady}
-            isLaunching={isLaunching}
             isError={isError}
             loadingStatus={loadingStatus}
             onInaugurate={handleInauguration}
@@ -269,7 +272,6 @@ const App = () => {
                   exit={{ opacity: 0 }}
                   className="h-screen w-full flex items-center justify-center z-20"
                 >
-                  {/* Passed eventIndex here */}
                   <Event preFetchedData={eventsList} slideIndex={eventIndex} />
                 </motion.div>
               ) : SHOW_INTERNSHIP_PAGE && page === 3 ? (
@@ -286,10 +288,11 @@ const App = () => {
             </>
           )}
         </AnimatePresence>
-            <div className="absolute bottom-10 right-12 z-50 bg-[#F8F9FA] rounded-xl shadow-[-5px_5px_15px_rgba(163,177,198,0.5),5px_-5px_15px_rgba(255,255,255,1)] flex flex-col items-center overflow-hidden transition-transform origin-bottom-right w-32 border border-white/40">
-              <p className="font-bold text-[#2C3E50] uppercase tracking-tight text-[13px] py-1.5 w-full text-center">Give Feedback!</p>
-              <img src="/feedback.png" alt="Feedback QR Code" className="w-full p-2 h-auto object-contain bg-white" />
-            </div>
+        
+        <div className="absolute bottom-10 right-12 z-50 bg-[#F8F9FA] rounded-xl shadow-[-5px_5px_15px_rgba(163,177,198,0.5),5px_-5px_15px_rgba(255,255,255,1)] flex flex-col items-center overflow-hidden transition-transform origin-bottom-right w-32 border border-white/40">
+          <p className="font-bold text-[#2C3E50] uppercase tracking-tight text-[13px] py-1.5 w-full text-center">Give Feedback!</p>
+          <img src="/feedback.png" alt="Feedback QR Code" className="w-full p-2 h-auto object-contain bg-white" />
+        </div>
       </div>
     </div>
   );

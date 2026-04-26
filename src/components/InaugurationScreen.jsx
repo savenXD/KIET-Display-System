@@ -109,7 +109,7 @@ const InaugurationScreen = ({
               </motion.span>
             ) : isError ? (
                <span className="flex items-center gap-3">
-                 <span>⚠ Retry Connection</span>
+                 <span>Retry Connection</span>
                </span>
             ) : (
               <span className="flex items-center gap-3">
@@ -129,7 +129,7 @@ const InaugurationScreen = ({
           {isSystemReady 
             ? "All API Fetched • Launching Display" 
             : isError 
-              ? "⚠ Connection Error (503)" 
+              ? "⚠ Internet Connectivity Issue | Slow Internet" 
               : loadingStatus || "Fetching Remote Assets..."}
         </motion.p>
       </motion.div>

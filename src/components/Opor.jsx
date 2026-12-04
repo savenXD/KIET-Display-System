@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 // --- DUMMY DATA ARRAY ---
 const INTERNSHIPS = [
@@ -99,7 +99,7 @@ const Opor = () => {
          <span className="text-xs font-bold tracking-[0.2em] uppercase">Demo Data Display</span>
       </div>
 
-      <motion.div 
+      <Motion.div
         key={dataIndex} // Forces Framer Motion to replay the entry animation
         className="min-h-[85vh] w-full max-w-7xl px-16 py-12 flex justify-between items-stretch relative z-10 font-sans"
         variants={containerVariants}
@@ -115,17 +115,17 @@ const Opor = () => {
         <div className="w-[60%] flex flex-col justify-center gap-8 relative z-10">
           
           {/* 1. Company Identity */}
-          <motion.div variants={itemVariants} className="flex items-center gap-4">
+          <Motion.div variants={itemVariants} className="flex items-center gap-4">
              <div className="bg-white p-3 rounded-xl shadow-md border border-gray-100 flex items-center justify-center w-16 h-16">
                 <img src={DATA.logo} alt={`${DATA.company} Logo`} className="max-h-full max-w-full object-contain" />
              </div>
              <span className="text-[#E67E22] font-bold tracking-[0.2em] uppercase text-sm border-l-2 border-[#E67E22] pl-4 bg-white/50 py-1 px-2 rounded-r-md backdrop-blur-sm">
                 Official Campus Hiring
              </span>
-          </motion.div>
+          </Motion.div>
 
           {/* 2. Main Title (Orange Theme Gradient) */}
-          <motion.div variants={itemVariants}>
+          <Motion.div variants={itemVariants}>
              <h1 className="text-6xl xl:text-7xl font-black bg-gradient-to-r from-[#d35400] via-[#e67e22] to-[#f39c12] bg-clip-text text-transparent leading-tight tracking-tight mb-4 py-1">
                {DATA.role}
              </h1>
@@ -141,17 +141,17 @@ const Opor = () => {
                   {DATA.stipend}
                 </span>
              </div>
-          </motion.div>
+          </Motion.div>
 
           {/* 3. Description */}
-          <motion.div variants={itemVariants} className="border-l-4 border-[#e67e22]/40 pl-6 h-24">
+          <Motion.div variants={itemVariants} className="border-l-4 border-[#e67e22]/40 pl-6 h-24">
              <p className="text-xl text-[#2C3E50]/80 leading-relaxed max-w-2xl line-clamp-3 bg-white/40 p-2 rounded-r-lg shadow-sm backdrop-blur-sm">
                 {DATA.description}
              </p>
-          </motion.div>
+          </Motion.div>
 
           {/* 4. Condensed Eligibility Block */}
-          <motion.div variants={itemVariants} className="mt-4">
+          <Motion.div variants={itemVariants} className="mt-4">
               <h3 className="text-[#E67E22] text-xs font-bold uppercase tracking-widest mb-4 flex items-center gap-2">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 Minimum Requirements
@@ -168,7 +168,7 @@ const Opor = () => {
                    ))}
                 </div>
               </div>
-          </motion.div>
+          </Motion.div>
 
         </div>
 
@@ -176,7 +176,7 @@ const Opor = () => {
         <div className="w-[35%] flex flex-col justify-between items-end relative z-10 py-6">
            
            {/* Highlighted Deadline Alert (Pushed to Top Right) */}
-           <motion.div 
+           <Motion.div
               variants={itemVariants}
               className="flex flex-col items-end w-full"
            >
@@ -191,10 +191,10 @@ const Opor = () => {
                     {DATA.deadline}
                  </p>
               </div>
-           </motion.div>
+           </Motion.div>
 
            {/* QR Code Block (Pushed to Bottom Right) */}
-           <motion.div 
+           <Motion.div
              variants={itemVariants}
              className="relative bg-white p-5 rounded-[2rem] shadow-2xl border-4 border-white/80 mt-auto"
            >
@@ -208,10 +208,10 @@ const Opor = () => {
                     Scan to Apply
                  </span>
               </div>
-           </motion.div>
+           </Motion.div>
 
         </div>
-      </motion.div>
+      </Motion.div>
     </div>
   );
 };

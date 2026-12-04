@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { resolveImageUrl } from '../utils/imageHelper';
 
 // Helper: Get Initials from Name
@@ -38,42 +38,46 @@ const getAwardTheme = (pos) => {
   };
 };
 
-const Award = ({ slideIndex = 0, preFetchedData = [] }) => {
+const AwardPhoto = ({ rawLink }) => {
   const [tier, setTier] = useState(1);
   const [imgLoaded, setImgLoaded] = useState(false);
   const [imgError, setImgError] = useState(false);
-
-  const totalRecords = preFetchedData.length;
-  if (totalRecords === 0) return null;
-
-  const currentIndex = slideIndex % (totalRecords || 1);
-  const item = preFetchedData[currentIndex];
-
-  if (!item) return null;
-
-  React.useEffect(() => {
-    setTier(1);
-    setImgLoaded(false);
-    setImgError(false);
-  }, [currentIndex]);
-
-  const theme = getAwardTheme(item["Your position /Achievement"]);
-  const rawLink = item["Google drive Link of event pictures for magazine /website updation(sharing mode should be on)"];
-  
   const resolved = resolveImageUrl(rawLink);
-  const activeSrc = resolved ? (tier === 1 ? resolved.tier1 : tier === 2 ? resolved.tier2 : tier === 3 ? resolved.tier3 : null) : null;
-  
+  const activeSrc = resolved?.[`tier${tier}`];
+
   const handleImageError = () => {
     if (resolved?.isDrive && tier < 3) {
-      setTier(prev => prev + 1);
+      setTier(tier + 1);
     } else {
       setImgError(true);
     }
   };
 
+  if (!activeSrc || imgError) return null;
+
+  return (
+    <img
+      src={activeSrc}
+      alt="Event"
+      referrerPolicy="no-referrer"
+      onLoad={() => setImgLoaded(true)}
+      onError={handleImageError}
+      className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 z-10 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`}
+    />
+  );
+};
+
+const Award = ({ slideIndex, preFetchedData }) => {
+  const totalRecords = preFetchedData.length;
+  const currentIndex = slideIndex % totalRecords;
+  const item = preFetchedData[currentIndex];
+  const theme = getAwardTheme(item["Your position /Achievement"]);
+  const rawLink = item["Google drive Link of event pictures for magazine /website updation(sharing mode should be on)"];
+
   const stipend = item["Winning Amount/ Stipend (if any for hackathon/ internship or any other extra curricular event)"];
   const finalStipend = (stipend && stipend.toLowerCase() !== "na" && stipend.trim() !== "") ? stipend : "N/A";
   const positionText = item["Your position /Achievement"] || "Participant";
+  const description = item["Short Description about the event"];
   
   const teamNameKey = Object.keys(item).find(k => k.toLowerCase().includes("team name"));
   const teamName = teamNameKey ? item[teamNameKey] : null;
@@ -92,11 +96,11 @@ const Award = ({ slideIndex = 0, preFetchedData = [] }) => {
       </div>
 
       <div className="relative z-10 container mx-auto px-6 md:px-12">
-        <motion.div 
+        <Motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.3 }}
-          className="pt-20 pb-8 text-center" 
+          className="pt-32 pb-8 text-center lg:pt-20"
         >
            <h2 className="text-[#E67E22] text-sm font-black uppercase tracking-[0.4em] mb-3">Elite Student Recognition</h2>
            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-[#2C3E50] mb-4">
@@ -108,43 +112,33 @@ const Award = ({ slideIndex = 0, preFetchedData = [] }) => {
                Showing Record {currentIndex + 1} of {totalRecords}
              </p>
            </div>
-        </motion.div>
+        </Motion.div>
 
         <AnimatePresence mode='wait'>
-          <motion.div
+          <Motion.div
             key={currentIndex}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pb-24" 
+            className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pb-24 lg:pb-12 lg:pr-32 min-[1800px]:pr-0"
           >
             {/* LEFT COL: IMAGE OR FALLBACK */}
             <div className="lg:col-span-7 relative group">
               <div className="absolute -inset-4 border-2 border-dashed border-gray-300 rounded-[2.5rem] opacity-50 rotate-1 group-hover:rotate-0 transition-transform duration-500"></div>
-              <div className="relative h-[400px] md:h-[550px] rounded-[2rem] overflow-hidden shadow-2xl ring-8 ring-white bg-white">
+              <div className="relative h-[400px] md:h-[550px] lg:h-[clamp(20rem,52vh,34.375rem)] rounded-[2rem] overflow-hidden shadow-2xl ring-8 ring-white bg-white">
                 
                 {/* 1. BASE LAYER: ORIGINAL ANIMATED FLOATING BLOB GRADIENT FALLBACK CARD */}
                 <div className={`absolute inset-0 ${theme.darkBg} flex flex-col items-center justify-center p-8 text-center overflow-hidden z-0`}>
-                   <motion.div animate={{ x: [0, 50, -50, 0], y: [0, -50, 50, 0], scale: [1, 1.2, 0.8, 1] }} transition={{ duration: 15, repeat: Infinity, ease: "linear" }} className="absolute top-[-20%] left-[-20%] w-[80%] h-[80%] rounded-full blur-[80px] opacity-60" style={{ backgroundColor: theme.blob[0] }} />
-                   <motion.div animate={{ x: [0, -30, 30, 0], y: [0, 40, -40, 0], scale: [1, 1.1, 0.9, 1] }} transition={{ duration: 12, repeat: Infinity, ease: "linear" }} className="absolute bottom-[-10%] right-[-10%] w-[70%] h-[70%] rounded-full blur-[80px] opacity-60" style={{ backgroundColor: theme.blob[1] }} />
+                   <Motion.div animate={{ x: [0, 50, -50, 0], y: [0, -50, 50, 0], scale: [1, 1.2, 0.8, 1] }} transition={{ duration: 15, repeat: Infinity, ease: "linear" }} className="absolute top-[-20%] left-[-20%] w-[80%] h-[80%] rounded-full blur-[80px] opacity-60" style={{ backgroundColor: theme.blob[0] }} />
+                   <Motion.div animate={{ x: [0, -30, 30, 0], y: [0, 40, -40, 0], scale: [1, 1.1, 0.9, 1] }} transition={{ duration: 12, repeat: Infinity, ease: "linear" }} className="absolute bottom-[-10%] right-[-10%] w-[70%] h-[70%] rounded-full blur-[80px] opacity-60" style={{ backgroundColor: theme.blob[1] }} />
                    <div className="relative z-10 w-full max-w-lg backdrop-blur-sm border border-white/10 bg-white/5 p-8 rounded-3xl shadow-2xl">
                           <div className="mb-6"><span className="inline-block px-4 py-1.5 rounded-full text-xs md:text-sm font-black text-white uppercase tracking-[0.2em] shadow-lg border border-white/20" style={{ backgroundColor: theme.main }}>{positionText}</span></div>
                           <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.1] tracking-tight drop-shadow-xl mb-4 line-clamp-3">{item["Event Name/ Title"]}</h2>
                    </div>
                 </div>
 
-                {/* 2. REAL IMAGE LAYER (Fades in over fallback ONLY when fully loaded) */}
-                {rawLink && !imgError && activeSrc && (
-                  <img 
-                    src={activeSrc} 
-                    alt="Event" 
-                    referrerPolicy="no-referrer"
-                    onLoad={() => setImgLoaded(true)}
-                    onError={handleImageError}
-                    className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 z-10 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`}
-                  />
-                )}
+                <AwardPhoto rawLink={rawLink} />
 
                 {/* Organization tag overlay */}
                 {item["Organization \n[Organization in which event happened]"] && (
@@ -167,13 +161,13 @@ const Award = ({ slideIndex = 0, preFetchedData = [] }) => {
                         <div className="absolute inset-0 opacity-20" style={{ backgroundImage: `radial-gradient(white 1px, transparent 1px)`, backgroundSize: '8px 8px' }}></div>
                         <span className="relative z-10 text-white font-black text-3xl md:text-5xl tracking-tighter drop-shadow-md">{getInitials(displayName)}</span>
                     </div>
-                    <div className="absolute -bottom-3 -right-3 bg-[#2C3E50] text-white text-xs font-bold px-3 py-1 rounded-full border-4 border-[#F8F9FA]">{item.year}YR</div>
+                    {item.year && <div className="absolute -bottom-3 -right-3 bg-[#2C3E50] text-white text-xs font-bold px-3 py-1 rounded-full border-4 border-[#F8F9FA]">{item.year}YR</div>}
                  </div>
                  <div className="flex flex-col justify-center pt-2">
                     <h2 className="text-4xl md:text-5xl font-black text-[#2C3E50] leading-[0.9] tracking-tight mb-2">{displayName}</h2>
                     <div className="flex flex-wrap gap-2">
                       <span className="px-3 py-1 rounded-lg bg-white border border-gray-200 text-[#2C3E50] text-[11px] font-bold uppercase tracking-wide">Section {item.section}</span>
-                      <span className="px-3 py-1 rounded-lg bg-white border border-gray-200 text-[#2C3E50] text-[11px] font-bold uppercase tracking-wide">{item["Student University Roll Number"]}</span>
+                      {item["Student University Roll Number"] && <span className="px-3 py-1 rounded-lg bg-white border border-gray-200 text-[#2C3E50] text-[11px] font-bold uppercase tracking-wide">{item["Student University Roll Number"]}</span>}
                     </div>
                  </div>
               </div>
@@ -194,7 +188,7 @@ const Award = ({ slideIndex = 0, preFetchedData = [] }) => {
               <div className="grid grid-cols-2 gap-4">
                  <div className={`p-4 rounded-2xl border ${theme.border} ${theme.bg} flex flex-col justify-center`}>
                     <div className="flex items-center gap-2 mb-1"><svg className={`w-5 h-5 ${theme.icon}`} fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><p className="text-[10px] uppercase font-bold text-gray-400">Position Secured</p></div>
-                    <p className="text-xl md:text-2xl font-black text-[#2C3E50] line-clamp-1" title={item["Your position /Achievement"]}>{item["Your position /Achievement"]}</p>
+                    <p className="text-xl md:text-2xl font-black text-[#2C3E50] line-clamp-1" title={positionText}>{positionText}</p>
                  </div>
                  <div className={`p-4 rounded-2xl border ${theme.border} ${theme.bg} flex flex-col justify-center`}>
                     <div className="flex items-center gap-2 mb-1"><svg className={`w-5 h-5 ${theme.icon}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><p className="text-[10px] uppercase font-bold text-gray-400">Reward</p></div>
@@ -202,13 +196,15 @@ const Award = ({ slideIndex = 0, preFetchedData = [] }) => {
                  </div>
               </div>
 
-              <div className="relative pl-6 border-l-4 border-gray-200">
-                 <div className="max-h-[140px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-gray-200 scrollbar-track-transparent">
-                    <p className="text-gray-500 italic font-medium leading-relaxed text-sm md:text-base">"{item["Short Description about the event"]}"</p>
-                 </div>  
-              </div>
+              {description && (
+                <div className="relative pl-6 border-l-4 border-gray-200">
+                  <div className="max-h-[140px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-gray-200 scrollbar-track-transparent">
+                    <p className="text-gray-500 italic font-medium leading-relaxed text-sm md:text-base">"{description}"</p>
+                  </div>
+                </div>
+              )}
             </div>
-          </motion.div>
+          </Motion.div>
         </AnimatePresence>
       </div>
     </div>

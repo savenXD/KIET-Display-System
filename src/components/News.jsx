@@ -1,27 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion as Motion } from 'framer-motion';
 import { resolveImageUrl } from '../utils/imageHelper';
 
-// --- HELPER FUNCTIONS ---
-const formatNewsDate = (dateString) => {
-  if (!dateString) return "";
-  const date = new Date(dateString);
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-};
-
 // --- IMAGE WIDGET ---
-const NewsImageWidget = ({ category, imageUrl, currentIndex, totalCount }) => {
+const NewsImageWidget = ({ category, imageUrl, imageAlt, isIllustration, currentIndex, totalCount }) => {
   const [tier, setTier] = useState(1);
   const [imgLoaded, setImgLoaded] = useState(false);
   const [imgError, setImgError] = useState(false);
 
   const resolved = resolveImageUrl(imageUrl);
-
-  useEffect(() => {
-    setTier(1);
-    setImgLoaded(false);
-    setImgError(false);
-  }, [imageUrl]);
 
   const handleImageError = () => {
     if (resolved?.isDrive && tier < 3) {
@@ -62,7 +49,7 @@ const NewsImageWidget = ({ category, imageUrl, currentIndex, totalCount }) => {
         {imageUrl && !imgError && activeSrc && (
           <img
             src={activeSrc}
-            alt="News Context"
+            alt={imageAlt || "News context"}
             referrerPolicy="no-referrer"
             onLoad={() => setImgLoaded(true)}
             onError={handleImageError}
@@ -75,7 +62,7 @@ const NewsImageWidget = ({ category, imageUrl, currentIndex, totalCount }) => {
           <div className="bg-black/30 backdrop-blur-md px-3 py-1 rounded-full border border-white/30 flex items-center gap-2">
             <div className={`w-2 h-2 rounded-full ${imgLoaded ? 'bg-green-400' : 'bg-white'}`} />
             <span className="text-[10px] font-bold uppercase tracking-widest text-white shadow-sm">
-              {imgLoaded ? 'Visual Context' : 'Generated View'}
+              {imgLoaded ? (isIllustration ? 'AI Illustration' : 'Visual Context') : 'Generated View'}
             </span>
           </div>
         </div>
@@ -93,7 +80,7 @@ const NewsImageWidget = ({ category, imageUrl, currentIndex, totalCount }) => {
 };
 
 // --- MAIN NEWS COMPONENT ---
-const News = ({ data, currentIndex, totalCount }) => {
+const News = ({ data, isIllustration, currentIndex, totalCount }) => {
   if (!data) return null;
 
   const containerVariants = {
@@ -108,13 +95,13 @@ const News = ({ data, currentIndex, totalCount }) => {
   };
 
   return (
-    <motion.div
+    <Motion.div
       key={`content-${currentIndex}`}
       variants={containerVariants}
       initial="hidden"
       animate="visible"
       exit="exit"
-      className="h-screen w-full pl-12 pr-8 flex items-center relative z-10"
+      className="relative z-10 flex min-h-screen w-full flex-col gap-8 px-6 pb-44 pt-32 md:h-screen md:flex-row md:items-center md:gap-0 md:py-0 md:pl-12 md:pr-8 lg:pr-36 min-[1800px]:pr-8"
     >
       {/* BACKGROUND PATTERN */}
       <div 
@@ -126,40 +113,34 @@ const News = ({ data, currentIndex, totalCount }) => {
       />
 
       {/* LEFT SIDE: NEWS CONTENT */}
-      <div className="w-[65%] flex flex-col justify-center pr-12 h-full pt-20">
+      <div className="flex w-full flex-col justify-center md:h-full md:w-[65%] md:pr-12 md:pt-20">
 
-        <motion.div variants={itemVariants} className="flex items-center gap-4 mb-4">
+        <Motion.div variants={itemVariants} className="flex items-center gap-4 mb-4">
           <span className="px-4 py-1 bg-[#E67E22]/10 border border-[#E67E22]/30 text-[#d35400] text-xs font-bold uppercase tracking-[0.15em] rounded-full">
             {data["Category of the News"] || "General"}
           </span>
+        </Motion.div>
 
-          <span className="text-[#2C3E50]/60 text-xs font-mono uppercase tracking-widest flex items-center gap-3">
-            <span className="font-bold">
-              <span className='text-[#2C3E50]/40'> Published On -</span> {formatNewsDate(data["Timestamp"])}
-            </span>
-          </span>
-        </motion.div>
-
-        <motion.h1
+        <Motion.h1
           variants={itemVariants}
-          className="text-5xl xl:text-7xl font-black leading-[1.1] pb-2 mb-4 tracking-tight 
+          className="text-4xl md:text-5xl xl:text-7xl font-black leading-[1.1] pb-2 mb-4 tracking-tight
                      bg-gradient-to-r from-[#E67E22] via-[#F39C12] to-[#D35400]
                      bg-clip-text text-transparent 
-                     drop-shadow-sm line-clamp-3"
+                     drop-shadow-sm md:line-clamp-3"
         >
           {data["News Headline"]}
-        </motion.h1>
+        </Motion.h1>
 
-        <motion.div variants={itemVariants} className="relative pl-6 border-l-4 border-[#E67E22] mb-6">
-          <p className="text-lg xl:text-2xl text-[#2C3E50] font-medium leading-relaxed line-clamp-3">
+        <Motion.div variants={itemVariants} className="relative pl-6 border-l-4 border-[#E67E22] mb-6">
+          <p className="text-lg xl:text-2xl text-[#2C3E50] font-medium leading-relaxed md:line-clamp-3">
             {data["Brief Description of the News Story"]}
           </p>
-        </motion.div>
+        </Motion.div>
 
         {data["Students Impact"] && (
-          <motion.div
+          <Motion.div
             variants={itemVariants}
-            className="relative bg-[#FFFFFF] border border-gray-100 rounded-2xl p-6 shadow-xl max-w-[90%]"
+            className="relative bg-[#FFFFFF] border border-gray-100 rounded-2xl p-6 shadow-xl md:max-w-[90%]"
           >
             <div className="flex items-center gap-2 mb-2">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-[#E67E22]" viewBox="0 0 20 20" fill="currentColor">
@@ -172,23 +153,26 @@ const News = ({ data, currentIndex, totalCount }) => {
             <p className="text-[#2C3E50]/80 text-base xl:text-lg leading-snug">
               {data["Students Impact"]}
             </p>
-          </motion.div>
+          </Motion.div>
         )}
       </div>
 
       {/* RIGHT SIDE: IMAGE WIDGET */}
       {/* Changed: Increased width slightly to 35% and added padding to let image scale naturally */}
-      <div className="w-[35%] h-full flex items-center justify-center p-10">
-        <motion.div variants={itemVariants} className="w-full">
+      <div className="mx-auto flex w-full max-w-sm items-center justify-center md:mx-0 md:h-full md:w-[35%] md:max-w-none md:p-10">
+        <Motion.div variants={itemVariants} className="w-full">
           <NewsImageWidget
+            key={data["Image"]}
             category={data["Category of the News"]}
             imageUrl={data["Image"]}
+            imageAlt={data["Image Alt"]}
+            isIllustration={isIllustration}
             currentIndex={currentIndex}
             totalCount={totalCount}
           />
-        </motion.div>
+        </Motion.div>
       </div>
-    </motion.div>
+    </Motion.div>
   );
 };
 

@@ -1,82 +1,102 @@
 export const HARDCODED_FALLBACK_NEWS = [
   {
-    "Timestamp": "08/14/2026",
-    "News Headline": "Grok 4.6 Ties Frontier AI Benchmark",
-    "Brief Description of the News Story": "xAI launched Grok 4.6 on August 12, matching GPT-5.6 Sol Max on the Artificial Analysis Intelligence Index at 61, while pricing input tokens roughly 60% cheaper and expanding context to 500K tokens for long agent tasks.",
-    "Category of the News": "AI / Software",
-    "Image": "https://i.ytimg.com/vi/z7DyH2fUxA8/hqdefault.jpg",
-    "Students Impact": "CS students should benchmark cost-per-performance instead of raw scores, since Grok 4.6 shows cheaper models can now match frontier intelligence at a fraction of the price"
+    "Timestamp": "12/03/2026",
+    "News Headline": "NVIDIA Tests AI Navigation Off-Road",
+    "Brief Description of the News Story": "NVIDIA used Alpamayo 2 Edge to navigate a simulated quarry. Training on mining-site scenarios helped it reach its goal on more varied terrain.",
+    "Category of the News": "Robotics / Edge AI",
+    "Image": "/fallback-news/alpamayo-robot-navigation.webp",
+    "Image Alt": "An autonomous rover following a trail through a gravel quarry",
+    "Students Impact": "For a robotics project, test the same driving model on paved roads and rough terrain. Compare how often it reaches its goal.",
+    "Source URL": "https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/"
   },
   {
-    "Timestamp": "08/07/2026",
-    "News Headline": "Google Consolidates Its AI Leadership",
-    "Brief Description of the News Story": "Google restructured its AI division on August 7, with Demis Hassabis stepping back to Chairman and Koray Kavukcuoglu taking over daily operations, ending the Brain-DeepMind split that had slowed the company since 2023.",
-    "Category of the News": "Enterprise Tech",
-    "Image": "https://cdn.britannica.com/16/254816-050-41C9577A/Google-logo-Googleplex-headquarters-Mountain-View-California.jpg",
-    "Students Impact": "Management and CS students should study how reorganizing research and product teams under one leader can accelerate an organization's AI shipping speed and cut internal friction."
+    "Timestamp": "12/02/2026",
+    "News Headline": "Tech Firms Back Quantum-Safe Encryption",
+    "Brief Description of the News Story": "Eight companies, including Google, Microsoft and Cloudflare, backed U.S. guidance calling for a faster move to post-quantum cryptography.",
+    "Category of the News": "Cybersecurity",
+    "Image": "/fallback-news/post-quantum-cryptography.webp",
+    "Image Alt": "An engineer connecting a cable to a network switch",
+    "Students Impact": "In a networking lab, compare handshake sizes and connection times with and without post-quantum key exchange enabled.",
+    "Source URL": "https://openai.com/index/joint-statement-post-quantum-cryptography/"
   },
   {
-    "Timestamp": "08/06/2026",
-    "News Headline": "OpenAI's IPO Filing Nears Release",
-    "Brief Description of the News Story": "OpenAI's public S-1 prospectus is expected mid-to-late August ahead of a September IPO target, set to reveal revenue breakdown, profitability, and unit economics to public markets for the first time.",
-    "Category of the News": "Business / Tech",
-    "Image": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202606/openai-0927117-16x9_0.png?VersionId=cMqsfiNh9aaAerny4Fqf6l6r8uWW1Y3Y&size=1280:720",
-    "Students Impact": "Finance and business students should track OpenAI's disclosed unit economics closely, since it will set the benchmark valuation model for every AI company that goes public afterward."
+    "Timestamp": "12/01/2026",
+    "News Headline": "Google Releases MedGemma 2",
+    "Brief Description of the News Story": "Google’s open healthcare AI model can process medical images, summarize clinical text, and call tools within a workflow.",
+    "Category of the News": "AI / Health Technology",
+    "Image": "/fallback-news/medgemma-2.webp",
+    "Image Alt": "A clinical workstation displaying a chest radiograph",
+    "Students Impact": "For a health-tech prototype, use public test data and measure how often automated summaries omit important findings.",
+    "Source URL": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
   },
   {
-    "Timestamp": "08/13/2026",
-    "News Headline": "Anthropic Posts First Operating Profit",
-    "Brief Description of the News Story": "Anthropic reported Q2 2026 revenue of $10.9 billion, up 130% year over year, and its first operating profit of $559 million, arriving roughly two years ahead of its own internal profitability schedule.",
-    "Category of the News": "AI / Software",
-    "Image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3BG7pCj6iCTxT7aRf9hpJNlifNyeD4nwuoRyQ9mX52PCtBGpGyleVDBs&s=10",
-    "Students Impact": "Entrepreneurship students should note that frontier AI labs can reach profitability faster than expected, reshaping how investors and founders model burn rates for AI-first startups."
+    "Timestamp": "12/01/2026",
+    "News Headline": "AWS Unveils a Faster AI Inference Chip",
+    "Brief Description of the News Story": "AWS introduced Trainium3SR at re:Invent. It pairs Trainium3 with an SRAM-based chip to generate output tokens faster.",
+    "Category of the News": "Cloud / Computer Architecture",
+    "Image": "/fallback-news/aws-cloud-hardware.webp",
+    "Image Alt": "A server tray and rows of data-center racks",
+    "Students Impact": "Benchmark an AI service using time to first token and tokens per second. The two metrics capture different parts of the user experience.",
+    "Source URL": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip"
   },
   {
-    "Timestamp": "08/10/2026",
-    "News Headline": "No AI Lab Scores Above C+",
-    "Brief Description of the News Story": "The Future of Life Institute's Summer 2026 AI Safety Index found no lab scored above a C+, with Anthropic leading at 2.66 while xAI, DeepSeek, and Mistral all scored an F.",
-    "Category of the News": "AI Safety / Governance",
-    "Image": "https://blog.labturnkey.in/wp-content/uploads/2025/08/how-to-set-up-an-ai-lab.jpg",
-    "Students Impact": "Ethics and CS students should treat AI safety benchmarks as seriously as performance benchmarks, since even top labs are still failing independent safety audits industry-wide."
+    "Timestamp": "11/30/2026",
+    "News Headline": "ISRO and ESA Put Crop Monitoring in Focus",
+    "Brief Description of the News Story": "ISRO, ESA and GEOGLAM held a workshop on using satellite imagery to monitor crops and support agricultural early warning.",
+    "Category of the News": "Remote Sensing / AgriTech",
+    "Image": "/fallback-news/isro-earth-observation.webp",
+    "Image Alt": "An Earth observation satellite passing over agricultural fields",
+    "Students Impact": "For a GIS or data science project, compare vegetation maps from two dates to see where crop growth is changing.",
+    "Source URL": "https://geoglam.org/india-workshop-2026/"
   },
   {
-    "Timestamp": "06/24/2026",
-    "News Headline": "ST54M Chip Bakes In Quantum-Proof Security",
-    "Brief Description of the News Story": "STMicroelectronics unveiled the ST54M, the first single-die mobile chip combining NFC, eSIM, and a hardware accelerator for post-quantum cryptography algorithms ML-KEM and ML-DSA, with production targeted for July 2026.",
-    "Category of the News": "Cybersecurity / Chips",
-    "Image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQku-SZxR1PFGOpQ9jjT6-DjKHmOLiMWcF-pIhyrKFJKNsoMuZtxh9TIv23&s=10",
-    "Students Impact": "Embedded systems and security students must now learn post-quantum cryptography implementation, since manufacturers are already shipping quantum-resistant hardware ahead of the 2030 security transition."
+    "Timestamp": "11/19/2026",
+    "News Headline": "PostgreSQL 19 Improves Live Maintenance",
+    "Brief Description of the News Story": "PostgreSQL 19 can reclaim table space without blocking reads or writes. It also adds a tool for experimenting with query plans.",
+    "Category of the News": "Databases / Backend",
+    "Image": "/fallback-news/postgresql-19.webp",
+    "Image Alt": "A server chassis with a removable drive tray on a workbench",
+    "Students Impact": "In a database lab, measure query latency while running table maintenance under load.",
+    "Source URL": "https://www.postgresql.org/about/news/postgresql-19-released-3449/"
   },
   {
-    "Timestamp": "07/23/2026",
-    "News Headline": "Figure 03 Crosses 1,000 Robots Built",
-    "Brief Description of the News Story": "Figure AI's BotQ facility manufactured its 1,000th Figure 03 humanoid robot on July 23, sustaining production at one robot per hour while expanding logistics deployments at BMW's Spartanburg plant.",
-    "Category of the News": "Robotics",
-    "Image": "https://images.techeblog.com/wp-content/uploads/2025/10/09084131/figure-03-humanoid-robot-reveal.jpg",
-    "Students Impact": "Mechanical and robotics students should study BotQ's manufacturing pipeline, since building humanoids at factory scale is now a bigger bottleneck than designing the robots themselves."
+    "Timestamp": "11/16/2026",
+    "News Headline": "ROS 2 Jazzy Adds Navigation Tools",
+    "Brief Description of the News Story": "The ROS 2 Jazzy update added 44 packages, including EasyNav tools for localization, simulation and recovery.",
+    "Category of the News": "Robotics / Open Source",
+    "Image": "/fallback-news/ros-jazzy-packages.webp",
+    "Image Alt": "A small lidar-equipped robot on a university lab test course",
+    "Students Impact": "Build a simulated maze and measure how often your robot recovers after you block its planned route.",
+    "Source URL": "https://discourse.openrobotics.org/t/new-packages-for-jazzy-jalisco-2026-11-16/59841"
   },
   {
-    "Timestamp": "08/10/2026",
-    "News Headline": "Photonic Chip Traps Atoms For Qubits",
-    "Brief Description of the News Story": "Pasqal and its subsidiary Aeponyx trapped individual atoms using laser light generated entirely on a photonic chip, replacing bulky optical tables and shrinking future quantum processor footprints by up to 50 times.",
-    "Category of the News": "Quantum Computing / Physics",
-    "Image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5uLeGBfw29xJaezAx9VLA3V3ocAZQ7V-Ktq8fQeHPYKUs6Nj0-h4hT6eu&s=10",
-    "Students Impact": "Physics and photonics students should follow integrated photonics closely, as moving optical control onto silicon chips is becoming the key path to scaling quantum computers."
+    "Timestamp": "11/12/2026",
+    "News Headline": "Rust 1.100 Adds Unused Dependency Reports",
+    "Brief Description of the News Story": "Cargo can now flag unused dependencies in Rust 1.100. It also stabilizes the never type for operations that cannot return a value.",
+    "Category of the News": "Systems Programming",
+    "Image": "/fallback-news/rust-1-100.webp",
+    "Image Alt": "A student coding beside a microcontroller in a lab",
+    "Students Impact": "Check a Rust project for unused libraries. After removing them, compare clean build times and run your tests again.",
+    "Source URL": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/"
   },
   {
-    "Timestamp": "08/11/2026",
-    "News Headline": "EU Forces Google To Open Android",
-    "Brief Description of the News Story": "The EU issued binding Digital Markets Act orders requiring Google to give Claude, ChatGPT, and Copilot system-level Android access by August 2027, and to share search data with rivals starting January 2027.",
-    "Category of the News": "Enterprise Tech / Regulation",
-    "Image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgWK-CcgXgVNpYJKkvhbaJ9YHakol6sddGbJVyQVwHGadYpR6ItnIin3Q&s=10",
-    "Students Impact": "Law and policy students should track how antitrust regulation is reshaping AI assistant access on mobile platforms, since compliance deadlines now shape product roadmaps directly."
+    "Timestamp": "11/11/2026",
+    "News Headline": "IBM Outlines a 520-Qubit Processor",
+    "Brief Description of the News Story": "IBM says its next Nighthawk processor is designed to run 10,000 quantum operations across 520 qubits and connect to other chips.",
+    "Category of the News": "Quantum Computing / Hardware",
+    "Image": "/fallback-news/ibm-quantum-nighthawk.webp",
+    "Image Alt": "A quantum processor package with fine gold wiring",
+    "Students Impact": "Map the same quantum circuit onto two simulated chip layouts and count how many extra gates each layout needs.",
+    "Source URL": "https://newsroom.ibm.com/2026-11-11-ibm-quantum-nighthawk-demonstrates-new-levels-of-speed-and-quality,-with-plans-to-scale-beyond-1,000-qubits-in-2027"
   },
   {
-    "Timestamp": "08/11/2026",
-    "News Headline": "Anthropic Co-Owns New Data Centers",
-    "Brief Description of the News Story": "Anthropic launched Theseus Infrastructure with Macquarie Asset Management and GIC to build dedicated US data centers, shifting from leasing compute to co-owning it while covering all grid and electricity costs itself.",
-    "Category of the News": "Enterprise Tech / Infrastructure",
-    "Image": "https://www.reuters.com/resizer/v2/VOUMG2OEWVL2HO7W6AANB7SLZI.jpg?auth=32ae38f4728cbbdeb821c1786c2589c78461abb7dd8804c6749e534467e05fcf&width=1920&quality=80",
-    "Students Impact": "Business and energy students should note that AI companies are now becoming infrastructure investors, since owning compute is becoming as strategic to them as the models themselves."
+    "Timestamp": "11/01/2026",
+    "News Headline": "ISRO Expands NavIC With NVS-03",
+    "Brief Description of the News Story": "ISRO launched NVS-03 for India’s regional navigation system. The satellite carries payloads for the L1, L5 and S bands.",
+    "Category of the News": "Space / Communications",
+    "Image": "/fallback-news/navic-nvs-03.webp",
+    "Image Alt": "A navigation satellite in orbit above India",
+    "Students Impact": "Use a NavIC-capable receiver to log signal strength outdoors and near buildings, then compare the readings.",
+    "Source URL": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2331077&lang=1&reg=21"
   }
 ];

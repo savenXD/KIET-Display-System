@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { FloatingShapes } from './BackgroundElements'; 
 
 const InaugurationScreen = ({ 
@@ -21,7 +21,7 @@ const InaugurationScreen = ({
   }, [isSystemReady, isError]); 
 
   return (
-    <motion.div 
+    <Motion.div
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
@@ -31,7 +31,7 @@ const InaugurationScreen = ({
       <FloatingShapes />
 
       {/* Main Card */}
-      <motion.div 
+      <Motion.div
         initial={{ y: 15, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.4 }}
@@ -39,7 +39,7 @@ const InaugurationScreen = ({
       >
         
         {/* Logo */}
-        <motion.div 
+        <Motion.div
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.1 }}
@@ -50,10 +50,10 @@ const InaugurationScreen = ({
             className="h-20 w-20 object-contain" 
             alt="KIET Logo" 
           />
-        </motion.div>
+        </Motion.div>
 
         {/* Text */}
-        <motion.div
+        <Motion.div
           initial={{ y: 10, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2 }}
@@ -65,7 +65,7 @@ const InaugurationScreen = ({
           <p className="text-[#E67E22] text-sm font-bold tracking-[0.6em] uppercase">
             Department of Computer Science
           </p>
-        </motion.div>
+        </Motion.div>
 
         {/* Status Indicator */}
         <div className="mt-12 relative flex justify-center items-center">
@@ -85,7 +85,7 @@ const InaugurationScreen = ({
             onClick={isError ? onRetry : undefined} 
           >
             {isSystemReady ? (
-              <motion.span 
+              <Motion.span
                 initial={{ opacity: 0 }} 
                 animate={{ opacity: 1 }}
                 className="flex items-center gap-3"
@@ -93,7 +93,7 @@ const InaugurationScreen = ({
                 <span className="text-[#E67E22]">✦</span> 
                 System Ready 
                 <span className="text-[#E67E22]">✦</span>
-              </motion.span>
+              </Motion.span>
             ) : isError ? (
                <span className="flex items-center gap-3">
                  <span>Retry Connection</span>
@@ -108,7 +108,7 @@ const InaugurationScreen = ({
         </div>
 
         {/* Footer Status */}
-        <motion.p 
+        <Motion.p
           animate={{ opacity: [0.5, 1, 0.5] }}
           transition={{ duration: 2.5, repeat: Infinity }}
           className="mt-8 text-xs text-[#2C3E50]/70 font-mono uppercase tracking-wider"
@@ -118,9 +118,9 @@ const InaugurationScreen = ({
             : isError 
               ? "⚠ Internet Connectivity Issue | Slow Internet" 
               : loadingStatus || "Fetching Remote Assets..."}
-        </motion.p>
-      </motion.div>
-    </motion.div>
+        </Motion.p>
+      </Motion.div>
+    </Motion.div>
   );
 };
 

@@ -28,11 +28,11 @@ const WallOfFameFallback = ({ isLoading }) => (
 
 const App = () => {
   const [awards, setAwards] = useState(readCachedAwards);
-  const [feedStatus, setFeedStatus] = useState('loading');
+  const [isLoadingAwards, setIsLoadingAwards] = useState(true);
   const [slideIndex, setSlideIndex] = useState(0);
   const [currentTime, setCurrentTime] = useState(() => new Date());
   const awardSlideCount = Math.max(awards.length, 1);
-  const newsSlideCount = feedStatus === 'offline' ? HARDCODED_FALLBACK_NEWS.length : 0;
+  const newsSlideCount = HARDCODED_FALLBACK_NEWS.length;
   const slides = [];
 
   for (let index = 0; index < Math.max(awardSlideCount, newsSlideCount); index++) {
@@ -56,17 +56,15 @@ const App = () => {
         const response = await axios.get(AWARDS_URL, { signal: controller.signal, timeout: 8_000 });
         availableAwards = selectAwards(response.data);
       } catch {
-        // The built-in screen stays visible while the feed is unavailable.
+        // Keep the cached awards when the feed is unavailable.
       }
 
       if (controller.signal.aborted) return;
       if (availableAwards.length > 0) {
         setAwards(availableAwards);
         saveCachedAwards(availableAwards);
-        setFeedStatus('online');
-      } else {
-        setFeedStatus('offline');
       }
+      setIsLoadingAwards(false);
       refreshTimer = window.setTimeout(loadAwards, AWARDS_REFRESH_DELAY);
     };
 
@@ -159,7 +157,7 @@ const App = () => {
         ) : awards.length > 0 ? (
           <Award slideIndex={awardIndex} preFetchedData={awards} />
         ) : (
-          <WallOfFameFallback isLoading={feedStatus === 'loading'} />
+          <WallOfFameFallback isLoading={isLoadingAwards} />
         )}
 
         <div className="absolute bottom-10 right-12 z-50 bg-[#F8F9FA] rounded-xl shadow-[-5px_5px_15px_rgba(163,177,198,0.5),5px_-5px_15px_rgba(255,255,255,1)] flex flex-col items-center overflow-hidden w-32 border border-white/40">

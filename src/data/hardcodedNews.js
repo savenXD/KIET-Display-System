@@ -1,5 +1,15 @@
 export const HARDCODED_FALLBACK_NEWS = [
   {
+    "Timestamp": "12/04/2026",
+    "News Headline": "India Expands Solar Module Manufacturing",
+    "Brief Description of the News Story": "India’s Press Information Bureau reports about 225 GW of domestic solar module manufacturing capacity, up from 2.3 GW a little over a decade ago.",
+    "Category of the News": "Renewable Energy / Manufacturing",
+    "Image": "/fallback-news/india-solar-manufacturing.webp",
+    "Image Alt": "A technician inspecting a solar module on a factory conveyor",
+    "Students Impact": "Measure a small solar module’s current–voltage curve at two light levels and compare the maximum output with its rated power.",
+    "Source URL": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/dec/doc_10667_20261204_12424601.pdf#page=1"
+  },
+  {
     "Timestamp": "12/03/2026",
     "News Headline": "NVIDIA Tests AI Navigation Off-Road",
     "Brief Description of the News Story": "NVIDIA used Alpamayo 2 Edge to navigate a simulated quarry. Training on mining-site scenarios helped it reach its goal on more varied terrain.",
@@ -88,15 +98,5 @@ export const HARDCODED_FALLBACK_NEWS = [
     "Image Alt": "A quantum processor package with fine gold wiring",
     "Students Impact": "Map the same quantum circuit onto two simulated chip layouts and count how many extra gates each layout needs.",
     "Source URL": "https://newsroom.ibm.com/2026-11-11-ibm-quantum-nighthawk-demonstrates-new-levels-of-speed-and-quality,-with-plans-to-scale-beyond-1,000-qubits-in-2027"
-  },
-  {
-    "Timestamp": "11/01/2026",
-    "News Headline": "ISRO Expands NavIC With NVS-03",
-    "Brief Description of the News Story": "ISRO launched NVS-03 for India’s regional navigation system. The satellite carries payloads for the L1, L5 and S bands.",
-    "Category of the News": "Space / Communications",
-    "Image": "/fallback-news/navic-nvs-03.webp",
-    "Image Alt": "A navigation satellite in orbit above India",
-    "Students Impact": "Use a NavIC-capable receiver to log signal strength outdoors and near buildings, then compare the readings.",
-    "Source URL": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2331077&lang=1&reg=21"
   }
 ];
